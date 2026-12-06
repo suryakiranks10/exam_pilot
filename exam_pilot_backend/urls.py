@@ -29,6 +29,15 @@ from assessment_management.views import AssessmentRetrieveUpdateDeleteView
 from question_management.views import QuestionCreateView
 from question_management.views import QuestionRetrieveUpdateDeleteView
 
+from submissions_management.views import SubmissionListCreateView
+
+from answer_management.views import AnswerListCreateView
+
+from answer_management.views import AnswerEvaluationView
+
+from submissions_management.views import SubmitSubmissionView
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -48,4 +57,14 @@ urlpatterns = [
     #question
     path("assessment/<int:pk>/question/",QuestionCreateView.as_view()),
     path("question/<int:pk>/",QuestionRetrieveUpdateDeleteView.as_view()),
+
+    #submission
+    path('assesment/<int:pk>/submission/',SubmissionListCreateView.as_view()),
+    
+    path('submission/<int:submission_id>/question/<int:question_id>/answer/',AnswerListCreateView.as_view()),
+
+    path('answer/<int:pk>/evaluate/',AnswerEvaluationView.as_view()),
+
+    path('submission/<int:pk>/submit/',SubmitSubmissionView.as_view())
+
 ]

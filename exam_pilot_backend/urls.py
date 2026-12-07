@@ -37,25 +37,30 @@ from answer_management.views import AnswerEvaluationView
 
 from submissions_management.views import SubmitSubmissionView
 
+from accounts.views import StudentSignupView
+from accounts.views import StudentRetrieveUpdateView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
     #trainer signup
     path("trainer/signup/",TrainerSignupView.as_view()),
+    path("student/signup/",StudentSignupView.as_view()),
 
     #token
     path("token/",ObtainAuthToken.as_view()),
 
     #trainer profile
     path("trainer/profile/",TrainerRetrieveUpdateView.as_view()),
+    path("student/profile/",StudentRetrieveUpdateView.as_view()),
 
     #assessment
-    path("trainer/assessment/",AssessmentListCreateView.as_view()),
-    path("trainer/assessment/<int:pk>/",AssessmentRetrieveUpdateDeleteView.as_view()),
+    path("trainer/assesment/",AssessmentListCreateView.as_view()),
+    path("trainer/assesment/<int:pk>/",AssessmentRetrieveUpdateDeleteView.as_view()),
 
     #question
-    path("assessment/<int:pk>/question/",QuestionCreateView.as_view()),
+    path("assesment/<int:pk>/question/",QuestionCreateView.as_view()),
     path("question/<int:pk>/",QuestionRetrieveUpdateDeleteView.as_view()),
 
     #submission

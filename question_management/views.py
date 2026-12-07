@@ -22,7 +22,7 @@ class QuestionCreateView(CreateAPIView):
 
         assessment_id = self.kwargs.get("pk")
 
-        assessment_object = get_object_or_404(Assesment,id=assessment_id)
+        assessment_object = get_object_or_404(Assesment,id=assessment_id,trainer=self.request.user)
 
         return serializer.save(assessment=assessment_object)
 

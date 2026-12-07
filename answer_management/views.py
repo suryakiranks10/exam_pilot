@@ -40,13 +40,13 @@ class AnswerListCreateView(CreateAPIView):
             student=self.request.user
         )
 
-        if submission_obj.status != 'in_progress':
+        if submission_obj.status != 'started':
             raise ValidationError("Submission is not open.")
 
         question_obj = get_object_or_404(
             Question,
             id=question_id,
-            assesment_id=submission_obj.assessment_id
+            assessment_id=submission_obj.assessment_id
         )
 
         serializer.save(
@@ -69,5 +69,6 @@ class AnswerEvaluationView(UpdateAPIView):
             raise PermissionDenied("Only trainers can evaluate answers.")
 
         return Answer.objects.filter(
-            submission__assessment__trainer=self.request.user
+            submission__assessment__trainer=self.request.user,
+            submission__status='completed'
         )

@@ -17,4 +17,4 @@ class AssesmentSerializer(serializers.ModelSerializer):
 
     def get_question_count(self,obj):
 
-        return Question.objects.filter(assesment=obj).count()
+        return obj.question.count()

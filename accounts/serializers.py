@@ -4,7 +4,11 @@ from accounts.models import User
 
 from accounts.models import TrainerProfile
 
+from accounts.models import StudentProfile
+
 class TrainerSerializer(serializers.ModelSerializer):
+
+    password = serializers.CharField(write_only=True)
 
     class Meta:
 
@@ -27,3 +31,19 @@ class TrainerProfileSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
         read_only_fields = ["id","user","created_at","updated_at"]
+
+class StudentSerializer(serializers.ModelSerializer):
+  class Meta:
+    model=User
+    fields=['id','username','password','email','phone','role']
+    read_only_fields=['id','role']
+
+  def create(self,validated_data):
+    return User.objects.create_user(**validated_data,role='student')
+    
+
+class StudentProfileSerializer(serializers.ModelSerializer):
+  class Meta:
+    model=StudentProfile
+    fields="__all__"
+    read_only_fields=['id','user','created_at','updated_at']

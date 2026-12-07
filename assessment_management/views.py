@@ -6,6 +6,7 @@ from assessment_management.serializers import AssesmentSerializer
 from rest_framework import authentication,permissions
 from accounts.permissions import IsOwner
 from assessment_management.models import Assesment
+from rest_framework.exceptions import PermissionDenied
 
 from datetime import datetime,timedelta
 
@@ -35,6 +36,12 @@ class AssessmentListCreateView(ListCreateAPIView):
         end_time=end_date_time.time()
 
         serializer.save(trainer=self.request.user,end_time=end_time)
+
+        if self.request.user.role != 'trainer':
+
+            raise PermissionDenied(
+                "Only trainers can create assessments."
+    )
 
 
 class AssessmentRetrieveUpdateDeleteView(RetrieveUpdateDestroyAPIView):

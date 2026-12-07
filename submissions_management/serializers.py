@@ -10,4 +10,4 @@ class SubmissionSerializer(serializers.ModelSerializer):
 
     fields="__all__"
     
-    read_only_fields=['id','student','assessment','started_at','updated_at','submitted_at']
+    read_only_fields=['id','student','assessment','started_at','updated_at','submitted_at',"status"]

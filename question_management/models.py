@@ -31,6 +31,9 @@ class Question(models.Model):
         null= True
     )
 
+    expected_answer = models.TextField(default="")
+    
+    max_mark = models.PositiveIntegerField(default=5)
    
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

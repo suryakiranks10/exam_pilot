@@ -31,7 +31,8 @@ from question_management.views import QuestionRetrieveUpdateDeleteView
 
 from submissions_management.views import SubmissionListCreateView
 
-from answer_management.views import AnswerListCreateView
+from answer_management.views import AnswerCreateView
+from answer_management.views import AnswerListView
 
 from answer_management.views import AnswerEvaluationView
 
@@ -66,7 +67,9 @@ urlpatterns = [
     #submission
     path('assesment/<int:pk>/submission/',SubmissionListCreateView.as_view()),
     
-    path('submission/<int:submission_id>/question/<int:question_id>/answer/',AnswerListCreateView.as_view()),
+    path('submission/<int:submission_id>/question/<int:question_id>/answer/',AnswerCreateView.as_view()),
+
+    path('submission/<int:submission_id>/answers/',AnswerListView.as_view()),
 
     path('answer/<int:pk>/evaluate/',AnswerEvaluationView.as_view()),
 

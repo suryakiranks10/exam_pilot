@@ -36,7 +36,8 @@ class Submission(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        constraints = [
+         ordering = ["-started_at"]
+         constraints = [
             models.UniqueConstraint(
                 fields=['student', 'assessment'],
                 name='unique_student_assessment_submission'

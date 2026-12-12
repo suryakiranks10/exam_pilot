@@ -35,3 +35,7 @@ class Assesment(models.Model):
         self.slug = slugify(self.title)
 
     super().save(*args, **kwargs)
+
+    class Meta:
+        
+        ordering = ["-created_at"]

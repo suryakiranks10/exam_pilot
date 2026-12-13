@@ -9,6 +9,8 @@ from assessment_management.models import Assesment
 
 from question_management.models import Question
 
+from accounts.permissions import IsTrainer
+
 
 class QuestionCreateView(CreateAPIView):
 
@@ -16,7 +18,7 @@ class QuestionCreateView(CreateAPIView):
 
     authentication_classes = [authentication.TokenAuthentication]
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsTrainer]
 
     def perform_create(self, serializer):
 
@@ -31,8 +33,10 @@ class QuestionRetrieveUpdateDeleteView(RetrieveUpdateDestroyAPIView):
 
     authentication_classes = [authentication.TokenAuthentication]
 
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsTrainer]
 
     serializer_class = QuestionSerializer
 
-    queryset = Question.objects.all()
+    def get_queryset(self):
+
+        return Question.objects.filter(assessment__trainer=self.request.user)
